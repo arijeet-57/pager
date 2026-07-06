@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* ————————————————————————————————
+   pager · design tokens
+———————————————————————————————— */
+
+:root {
+  /* dark (default) */
+  --bg: #0a0b0e;
+  --surface: #111318;
+  --surface-2: #171a21;
+  --ink: #e8eaee;
+  --ink-dim: #9aa0ab;
+  --ink-faint: #565c68;
+  --line: rgba(232, 234, 238, 0.09);
+  --line-strong: rgba(232, 234, 238, 0.2);
+  --accent: #7df2c8;
+  --accent-ink: #06231a;
+  --accent-glow: rgba(125, 242, 200, 0.14);
+  --danger: #ff7a7a;
+  --dot: rgba(232, 234, 238, 0.05);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --surface-2: #efefeb;
+  --ink: #16181d;
+  --ink-dim: #5c626e;
+  --ink-faint: #a2a7b0;
+  --line: rgba(22, 24, 29, 0.1);
+  --line-strong: rgba(22, 24, 29, 0.22);
+  --accent: #0e9d6e;
+  --accent-ink: #f4fff9;
+  --accent-glow: rgba(14, 157, 110, 0.12);
+  --danger: #d64545;
+  --dot: rgba(22, 24, 29, 0.06);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-dim: var(--ink-dim);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-glow: var(--accent-glow);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "Cascadia Code", monospace;
+
+  --radius-card: 22px;
+  --radius-panel: 28px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ————————————————————————————————
+   base
+———————————————————————————————— */
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  transition:
+    background-color 320ms var(--ease-out-expo),
+    color 320ms var(--ease-out-expo);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* soft radial glow used behind hero / cta */
+.glow {
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 0%,
+    var(--accent-glow),
+    transparent 70%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
